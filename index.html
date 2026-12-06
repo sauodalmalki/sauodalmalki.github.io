@@ -67,7 +67,7 @@ textarea{width:100%;min-height:170px;font:13px/1.5 'JetBrains Mono',monospace;bo
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
 .bar label{font-size:14px;color:var(--soft);display:flex;gap:8px;align-items:center}
 .bar input[type=date]{font:14px Inter;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.msg{font-size:14px;color:var(--risk)}
+.msg{font-size:14px;color:var(--ok);font-weight:600}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);margin:8px 0}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .board{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;margin-top:14px}
@@ -82,7 +82,7 @@ td.num{font-variant-numeric:tabular-nums}
 .tag.n{background:color-mix(in srgb,var(--na) 30%,transparent);color:var(--soft)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .card.key{border:2px solid var(--risk)}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:s}
 .step{border-top:4px solid var(--ok);padding-top:12px}
 .step h3::before{counter-increment:s;content:counter(s) ". ";color:var(--ok)}
 .help{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px}
@@ -91,6 +91,17 @@ td.num{font-variant-numeric:tabular-nums}
 .contact h2{color:#fff}
 .contact a{color:#ffd2b3}
 .src{font-size:13px;color:var(--soft)}
+.step a,.src a{color:var(--ok)}
+.din{font:15px Inter;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ev{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;border-left:5px solid var(--ok)}
+.ev.hot{border-left-color:var(--risk)}
+.ev.past{opacity:.55}
+.ev .d{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--soft);margin-bottom:6px}
+.ev .d b{color:var(--risk);font-variant-numeric:tabular-nums}
+.ev ul{margin:8px 0 0;padding-left:18px}
+.ev li{margin-bottom:4px}
+@media(max-width:900px){.cal{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.top,.help,.sim,.board,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid3,.stats,.out{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.clock{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 5px}}
 </style>
@@ -102,8 +113,8 @@ td.num{font-variant-numeric:tabular-nums}
   <div class="top">
     <div>
       <div class="kicker">CBP foreign importer of record rule</div>
-      <h1>Some import entries will start getting rejected on January 5</h1>
-      <p class="lede">Foreign importers of record must be CTPAT-validated or file through a CTPAT-validated broker. This page helps you check a shipment, estimate what it could cost you, and screen your own inbound list.</p>
+      <h1>January 2027 will test every import desk in America</h1>
+      <p class="lede">Foreign importers of record must be CTPAT-validated or file through a CTPAT-validated broker. At the same time, tariff exclusions expire, carriers raise rates, and China shuts down for New Year. This toolkit helps importers, forwarders and logistics coordinators get through all of it.</p>
       <p class="by">Built by Sauod Almalki, Supply Chain Management, Arizona State University</p>
     </div>
     <div>
@@ -112,9 +123,9 @@ td.num{font-variant-numeric:tabular-nums}
     </div>
   </div>
   <div class="stats">
-    <div class="stat"><b>5.4%</b><span>of U.S. importers are foreign importers of record (estimate)</span></div>
-    <div class="stat"><b>0.4%</b><span>of those foreign importers are CTPAT-validated today</span></div>
-    <div class="stat"><b>643</b><span>of about 3,100 active customs brokers are CTPAT-validated</span></div>
+    <div class="stat"><b>~5.4%</b><span>of all importers of record could lose their current way to file entries (CBP estimate)</span></div>
+    <div class="stat"><b>3</b><span>new data fields on every entry from January 5, including U.S. importers</span></div>
+    <div class="stat"><b>6</b><span>major deadlines between December 21 and February 20</span></div>
   </div>
 </div></section>
 
@@ -125,7 +136,7 @@ td.num{font-variant-numeric:tabular-nums}
   <div class="two">
     <div class="card">
       <div class="q"><p>1. Is the importer of record a U.S. person or a U.S.-owned company?</p><div class="seg" data-q="us"><button data-v="y">Yes</button><button data-v="n">No, foreign</button><button data-v="u">Not sure</button></div></div>
-      <div class="q"><p>2. Is the importer itself CTPAT-validated?</p><div class="seg" data-q="ct"><button data-v="y">Yes, validated</button><button data-v="n">No or only certified</button><button data-v="u">Not sure</button></div></div>
+      <div class="q"><p>2. Is the importer itself CTPAT-validated?</p><div class="seg" data-q="ct"><button data-v="y">Yes, validated</button><button data-v="n">No, or application pending</button><button data-v="u">Not sure</button></div></div>
       <div class="q" style="margin:0"><p>3. Is the customs broker filing the entry CTPAT-validated?</p><div class="seg" data-q="br"><button data-v="y">Yes</button><button data-v="n">No</button><button data-v="u">Not sure</button></div></div>
     </div>
     <div class="verdict n" id="verdict"><div class="big">Answer the questions</div><p style="margin:0">The result and the next step show here.</p></div>
@@ -181,21 +192,52 @@ td.num{font-variant-numeric:tabular-nums}
 </div></section>
 
 <section class="band alt"><div class="wrap">
+  <div class="kicker">Tool 4</div>
+  <h2>Every deadline that hits your desk this winter</h2>
+  <p class="sub">The countdowns update live. Pick your role to see what you should do for each one.</p>
+  <div class="bar"><span class="seg" id="roles"><button data-r="all" aria-pressed="true">All roles</button><button data-r="imp" aria-pressed="false">Importer / buyer</button><button data-r="fwd" aria-pressed="false">Forwarder / broker</button><button data-r="ops" aria-pressed="false">Logistics coordinator</button></span></div>
+  <div class="card" style="margin-bottom:16px"><div class="fig" id="tlfig" style="height:150px"><svg id="tlsvg" role="img" aria-label="Timeline of deadlines from December 2026 to February 2027"></svg></div></div>
+  <div class="cal" id="cal"></div>
+  <p class="note">Rate and tariff dates can be extended or changed. Confirm with your carrier, broker or the Federal Register before acting.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="kicker">Tool 5</div>
+  <h2>Chinese New Year cutoff planner</h2>
+  <p class="sub">Chinese New Year falls on February 6, 2027. Many factories wind down in late January and some stay closed until after the Lantern Festival on February 20. Enter when you need the goods, and this works backward to when they must leave China.</p>
+  <div class="sim">
+    <div class="card">
+      <div class="sl"><label for="need">Goods needed at your warehouse by</label><input type="date" id="need" value="2027-03-01" class="din"></div>
+      <div class="sl"><label>Destination coast</label><div class="seg" id="coast"><button data-c="w" aria-pressed="true">West Coast</button><button data-c="e" aria-pressed="false">East Coast</button></div></div>
+      <div class="sl"><label>Port and trucking days after arrival <b id="vI"></b></label><input type="range" id="sI" min="2" max="21" step="1" value="7"></div>
+      <div class="sl" style="margin:0"><label>Days to book before sailing <b id="vB"></b></label><input type="range" id="sB" min="7" max="35" step="1" value="14"></div>
+    </div>
+    <div class="card">
+      <div class="out" id="cnyout"></div>
+      <div class="verdict n" id="cnyv" style="min-height:0"></div>
+      <div class="fig" id="cnyfig" style="height:150px;margin-top:14px"><svg id="cnysvg" role="img" aria-label="Plan from booking to delivery against the factory shutdown window"></svg></div>
+      <p class="note">Ocean transit uses the slow end of typical ranges: about 20 days China to the West Coast, about 40 days to the East Coast via Panama. Booking lead time and port days are your assumptions.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
   <h2 style="margin-bottom:18px">The rule in three lines</h2>
   <div class="grid3">
-    <div class="card"><h3>Who counts as foreign</h3><p>An importer of record that is not a U.S. citizen, permanent resident, or a U.S. entity majority owned by them. A U.S. address or EIN alone does not make it domestic.</p></div>
-    <div class="card"><h3>What they now need</h3><p>CTPAT validation, or a CTPAT-validated customs broker filing for them. Certified is not enough; it must be validated.</p></div>
-    <div class="card key"><h3>What happens if not</h3><p>The entry can be rejected. The box sits at the terminal, demurrage builds, and after 15 days unentered cargo can go to general order.</p></div>
+    <div class="card"><h3>Who counts as foreign</h3><p>A person counts as a U.S. importer only if a U.S. citizen or permanent resident. A company must be organized and located in the U.S. and be at least 51% owned by U.S. citizens or residents (or own significant U.S. real property). A U.S. address or incorporation alone is not enough.</p></div>
+    <div class="card"><h3>What they now need</h3><p>Their own CTPAT validation, or a licensed CTPAT-validated customs broker filing for them. A pending application does not count. Every entry, U.S. or foreign, also carries three new declaration fields.</p></div>
+    <div class="card key"><h3>What happens if not</h3><p>CBP can reject the entry at filing. A wrong U.S.-importer declaration can mean duties paid before release and penalties. Meanwhile the box sits, demurrage builds, and after 15 days unentered cargo can go to general order.</p></div>
   </div>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2 style="margin-bottom:18px">A five-step playbook for importers, forwarders and carriers</h2>
+  <h2 style="margin-bottom:18px">A six-step playbook for importers, forwarders and carriers</h2>
   <div class="steps">
     <div class="step"><h3>Screen before arrival</h3><p>Flag every inbound shipment whose importer of record is foreign, using booking or ISF data.</p></div>
-    <div class="step"><h3>Check the filer</h3><p>Confirm whether the importer or its broker is CTPAT-validated. Unknown counts as at risk.</p></div>
+    <div class="step"><h3>Check the filer</h3><p>Confirm whether the importer or its broker is CTPAT-validated using <a href="https://ace-accounts.cbp.gov/s/customs-broker-listing" target="_blank" rel="noopener">CBP's validated broker list</a>. Search by filer code, since brokers trade under other names. Unknown counts as at risk.</p></div>
     <div class="step"><h3>Call early</h3><p>Contact the consignee 7 to 10 days before arrival with the gap and the options.</p></div>
     <div class="step"><h3>Line up a validated broker</h3><p>Keep a short list of validated brokers per port so cargo can switch filers fast.</p></div>
+    <div class="step"><h3>Clean up your importer record</h3><p>Check that your CBP Form 5106 shows your own contact details, not your broker's. Since September 2026 CBP can void an importer number with wrong data.</p></div>
     <div class="step"><h3>Watch the clock</h3><p>Track days at terminal against the day 15 limit, and check demurrage invoices against the FMC billing rule.</p></div>
   </div>
 </div></section>
@@ -218,7 +260,7 @@ td.num{font-variant-numeric:tabular-nums}
 </div></section>
 
 <section class="band"><div class="wrap">
-  <p class="src">Sources: CBP interim final rule, 91 FR 69977 (published November 6, 2026; effective January 5, 2027); Flexport, November 2026 (importer shares); Squire Patton Boggs, November 2026 (broker count); 19 CFR 4.37 (general order); FMC detention and demurrage billing rule. All shipment data and cost defaults on this page are examples, not any company's data. Not legal advice.</p>
+  <p class="src">Sources: CBP interim final rule "Heightened Requirements for Foreign Importers of Record," Federal Register, November 6, 2026 (document 2026-22735; effective January 5, 2027), as summarized by Akin Gump, Troutman Pepper Locke and Diaz Trade Law; Executive Order 14411 (June 2026); <a href="https://ace-accounts.cbp.gov/s/customs-broker-listing" target="_blank" rel="noopener">CBP CTPAT Validated Customs Broker Listing</a>; carrier 2027 rate announcements (UPS, FedEx); U.S.-China trade truce timeline as summarized by Global Logistical Connections; Chinese New Year timing from Ship4wd; 19 CFR 4.37 (general order). All shipment data and cost defaults on this page are examples, not any company's data. Not legal advice.</p>
 </div></section>
 
 <script>
@@ -268,7 +310,8 @@ S.forEach(k=>$('s'+k).addEventListener('input',sim));
 new ResizeObserver(sim).observe($('simfig'));
 
 const ports=['Los Angeles','Long Beach','Savannah','Charleston','Houston','Newark','Seattle'];
-function sample(){let seed=11;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+let sSeed=11;
+function sample(){let seed=sSeed;const r=()=>(seed=seed*16807%2147483647)/2147483647;
   const base=Date.parse('2027-01-12');let out=['container,port,importer,ctpat,broker,arrival'];
   for(let i=0;i<30;i++){const f=r()<.45,ct=f&&r()<.12,br=f&&!ct&&r()<.4;
     const d=new Date(base-Math.floor(r()*26-6)*864e5).toISOString().slice(0,10);
@@ -284,7 +327,7 @@ function parse(){const lines=$('csv').value.trim().split(/\r?\n/).filter(l=>l.tr
     if(c.length<6||isNaN(a)){bad.push(i+2);return;}
     const f=/^f/i.test(c[2]),ok=/^y/i.test(c[3])||/^y/i.test(c[4]);
     out.push({id:c[0],port:c[1],imp:f?'Foreign':'U.S.',day:Math.round((asof-a)/864e5),st:!f?'n':ok?'o':'r'});});
-  $('msg').textContent=bad.length?`Skipped line${bad.length>1?'s':''} ${bad.slice(0,6).join(', ')} (check the format).`:'';
+  $('msg').textContent=bad.length?`Skipped line${bad.length>1?'s':''} ${bad.slice(0,6).join(', ')} (check the format).`:`Screened ${out.length} shipments.`;
   return out.sort((a,b)=>b.day-a.day);}
 function run(){const d=parse();if(!d)return;data=d;
   const r=data.filter(x=>x.st==='r');
@@ -313,12 +356,66 @@ function rows(){$('rows').innerHTML=data.filter(d=>filter==='all'||d.st===filter
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;$('chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();rows();});
 $('run').addEventListener('click',run);
 $('asof').addEventListener('change',run);
-$('reset').addEventListener('click',()=>{$('csv').value=sample();run();});
+$('reset').addEventListener('click',()=>{sSeed=1+Math.floor(Math.random()*2e9);$('csv').value=sample();run();$('msg').textContent='New sample loaded: '+data.length+' shipments screened.';$('kpis').scrollIntoView({behavior:'smooth',block:'center'});});
 $('copy').addEventListener('click',async()=>{const t=['container,port,day,next step',...data.filter(d=>d.st==='r').map(d=>[d.id,d.port,d.day,next(d)].join(','))].join('\n');
   try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied';}catch(e){$('csv').value=t;$('copy').textContent='List placed in the box above';}
   setTimeout(()=>$('copy').textContent='Copy at-risk list',2200);});
 new ResizeObserver(()=>{draw();ports_();}).observe($('fig'));
 $('csv').value=sample();run();sim();
+
+/* tool 4 */
+const EV=[
+ {d:'2026-12-21',t:'UPS 2027 rate increase',k:'Parcel',hot:0,a:{imp:['Re-check landed cost on parcel-heavy SKUs.'],fwd:['Re-quote open parcel and small-package offers.'],ops:['Audit the first UPS invoices of the year against the new rate tables (average increase about 5.9%).','Check new surcharges on oversized and residential deliveries.']}},
+ {d:'2027-01-05',t:'CBP foreign importer rule takes effect',k:'Customs',hot:1,a:{imp:['Confirm whether you are a U.S. or foreign importer of record under the new ownership test.','If foreign: line up a CTPAT-validated broker now.'],fwd:['Collect ownership records from every importer client and keep them 5 years.','Add the 3 new declaration fields to every entry.','Last day to submit comments or ask for delayed compliance on broker verification.'],ops:['Screen every inbound booking for foreign importers of record (Tool 3).','Call consignees with a gap before the vessel arrives.']}},
+ {d:'2027-01-06',t:'FedEx 2027 rate increase',k:'Parcel',hot:0,a:{imp:['Compare UPS and FedEx new rates on your top lanes.'],fwd:['Update parcel rate cards for customers.'],ops:['Audit FedEx invoices against the new tables (average increase about 5.9%).']}},
+ {d:'2027-01-09',t:'Section 301 exclusions set to expire',k:'Tariffs',hot:1,a:{imp:['List China-origin SKUs that use exclusion codes 9903.88.69 or 9903.88.70.','Plan to have them entered before 11:59 p.m. ET, since the entry date decides the duty.'],fwd:['Prioritize entries for excluded products arriving that week.'],ops:['Expedite excluded-product containers so they can be entered before the cutoff, unless the exclusions are extended.']}},
+ {d:'2027-01-10',t:'U.S.-China truce suspensions end',k:'Trade',hot:0,a:{imp:['Check whether suppliers or their 50%-owned affiliates now need export licenses (BIS Affiliates Rule).'],fwd:['Watch for changes to port fees on China-linked vessels.'],ops:['Flag any shipments that could be held by new license checks.']}},
+ {d:'2027-02-06',t:'Chinese New Year',k:'Supply',hot:1,a:{imp:['Get factory closing and reopening dates in writing.','Order safety stock to cover a 3 to 5 week gap.'],fwd:['Book space early, since capacity tightens before the holiday.'],ops:['Use the cutoff planner (Tool 5) for each PO.','Plan for slow restarts until after February 20.']}}
+];
+let role='all';
+const dd=x=>new Date(x+'T12:00:00');
+const daysTo=x=>Math.ceil((dd(x)-new Date())/864e5);
+const md=x=>dd(x).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+function cal(){
+  $('cal').innerHTML=EV.map(e=>{const n=daysTo(e.d);const acts=role==='all'?[...e.a.imp.slice(0,1),...e.a.fwd.slice(0,1),...e.a.ops.slice(0,1)]:e.a[role];
+    return `<div class="ev ${e.hot?'hot':''} ${n<0?'past':''}"><div class="d"><span>${md(e.d)} · ${e.k}</span><b>${n>0?'in '+n+' day'+(n>1?'s':''):n===0?'today':'passed'}</b></div><h3><span style="color:${e.hot?'var(--risk)':'var(--ok)'}">${EV.indexOf(e)+1}.</span> ${e.t}</h3><ul>${acts.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;}).join('');
+  const fig=$('tlfig'),W=fig.clientWidth,H=fig.clientHeight,a=dd('2026-12-01'),b=dd('2027-02-25');
+  const x=t=>14+(W-28)*(t-a)/(b-a);const now=new Date();
+  let s=`<rect x="${x(dd('2027-01-25'))}" y="20" width="${x(dd('2027-02-20'))-x(dd('2027-01-25'))}" height="${H-56}" rx="4" fill="color-mix(in srgb,var(--risk) 12%,transparent)"/><text x="${(x(dd('2027-01-25'))+x(dd('2027-02-20')))/2}" y="34" text-anchor="middle">Factory shutdown</text>`;
+  s+=`<line x1="14" x2="${W-14}" y1="${H-26}" y2="${H-26}" stroke="var(--line)" stroke-width="2"/>`;
+  ['2026-12-01','2027-01-01','2027-02-01'].forEach((m,i)=>s+=`<text x="${x(dd(m))}" y="${H-6}" text-anchor="${i?'middle':'start'}">${md(m)}</text>`);
+  if(now>a&&now<b)s+=`<line x1="${x(now)}" x2="${x(now)}" y1="14" y2="${H-26}" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${x(now)}" y="11" text-anchor="middle" style="fill:var(--ink);font-weight:600">Today</text>`;
+  EV.forEach((e,i)=>{const X=x(dd(e.d));const Y=H-26-[0,26,52,26,52,0][i];
+    s+=`<line x1="${X}" x2="${X}" y1="${Y}" y2="${H-26}" stroke="var(--line)"/><circle cx="${X}" cy="${Y}" r="11" fill="${e.hot?'var(--risk)':'var(--ok)'}" stroke="var(--bg)" stroke-width="2"><title>${md(e.d)}: ${e.t}</title></circle><text x="${X}" y="${Y+4.5}" text-anchor="middle" style="fill:#fff;stroke:none;font-weight:700">${i+1}</text>`;});
+  $('tlsvg').innerHTML=s;}
+$('roles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;role=b.dataset.r;$('roles').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cal();});
+new ResizeObserver(cal).observe($('tlfig'));
+
+/* tool 5 */
+let coast='w';
+function cny(){const I=+$('sI').value,B=+$('sB').value;$('vI').textContent=I+' days';$('vB').textContent=B+' days';
+  const need=dd($('need').value||'2027-03-01'),T=coast==='w'?20:40;
+  const dep=new Date(need-(I+T)*864e5),book=new Date(dep-B*864e5),arr=new Date(need-I*864e5);
+  const s0=dd('2027-01-25'),s1=dd('2027-02-20'),f=t=>t.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const bl=Math.ceil((book-new Date())/864e5);
+  $('cnyout').innerHTML=[['latest booking date',f(book),bl<0?'r':''],['latest sailing from China',f(dep),''],['arrives at U.S. port',f(arr),'o']].map(k=>`<div class="kpi ${k[2]}"><b>${k[1]}</b><span>${k[0]}</span></div>`).join('');
+  let c,t,p;
+  if(dep>=s0&&dep<=s1){const safe=new Date(s0-864e5*3),rest=new Date(s1.getTime()+7*864e5),late=new Date(rest.getTime()+(T+I)*864e5);c='r';t='Your sailing falls in the shutdown';p=`Ship by about ${f(safe)} with goods finished before the factory closes, or plan for post-holiday production. A sailing around ${f(rest)} would reach your warehouse around ${f(late)}.`;}
+  else if(bl<0){c='r';t='The booking date has passed';p=`Book today and ask for the next available sailing, or price air freight for the most critical items.`;}
+  else{c='o';t='Plan works';p=`Book by ${f(book)} (in ${bl} days) and confirm the supplier will finish production at least a week before sailing.`;}
+  $('cnyv').className='verdict '+c;$('cnyv').innerHTML=`<div class="big" style="font-size:24px">${t}</div><p style="margin:0">${p}</p>`;
+  const fig=$('cnyfig'),W=fig.clientWidth,H=fig.clientHeight,a=new Date(Math.min(book,dd('2026-12-15'))),b=new Date(Math.max(need,dd('2027-03-05')));
+  const x=q=>14+(W-28)*(q-a)/(b-a);
+  let s=`<rect x="${x(s0)}" y="10" width="${x(s1)-x(s0)}" height="${H-40}" fill="color-mix(in srgb,var(--risk) 12%,transparent)"/><text x="${(x(s0)+x(s1))/2}" y="24" text-anchor="middle">Shutdown</text>`;
+  const seg=(p1,p2,y,col,l)=>`<rect x="${x(p1)}" y="${y}" width="${Math.max(2,x(p2)-x(p1))}" height="18" rx="4" fill="${col}"/><text x="${x(p1)}" y="${y-4}">${l}</text>`;
+  s+=seg(book,dep,48,'var(--na)','Booking')+seg(dep,arr,82,'var(--navy)','Ocean')+seg(arr,need,82,'var(--ok)','');
+  s+=`<line x1="14" x2="${W-14}" y1="${H-24}" y2="${H-24}" stroke="var(--line)"/>`;
+  [a,new Date((+a + +b)/2),b].forEach((q,i)=>s+=`<text x="${x(q)}" y="${H-6}" text-anchor="${['start','middle','end'][i]}">${f(q)}</text>`);
+  $('cnysvg').innerHTML=s;}
+['sI','sB'].forEach(k=>$(k).addEventListener('input',cny));$('need').addEventListener('change',cny);
+$('coast').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;coast=b.dataset.c;$('coast').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cny();});
+new ResizeObserver(cny).observe($('cnyfig'));
+
 }
 </script>
 
