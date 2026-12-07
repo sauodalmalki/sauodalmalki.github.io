@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CBP Importer Rule Readiness Toolkit | Sauod Almalki</title>
 <meta name="description" content="Interactive toolkit for CBP's January 2027 foreign importer of record rule, built by Sauod Almalki.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sauodalmalki.github.io/">
+<meta property="og:title" content="CBP Importer Rule Readiness Toolkit">
+<meta property="og:description" content="Five free tools to find import shipments at risk under CBP's January 5, 2027 foreign importer rule, estimate demurrage, and plan around Chinese New Year. By Sauod Almalki.">
+<meta property="og:image" content="https://sauodalmalki.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d2238'/%3E%3Crect x='6' y='10' width='20' height='13' rx='1.5' fill='none' stroke='%23ff8a3d' stroke-width='2.5'/%3E%3Cpath d='M12 10v13M20 10v13' stroke='%23ff8a3d' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -115,7 +124,7 @@ td.num{font-variant-numeric:tabular-nums}
       <div class="kicker">CBP foreign importer of record rule</div>
       <h1>January 2027 will test every import desk in America</h1>
       <p class="lede">Foreign importers of record must be CTPAT-validated or file through a CTPAT-validated broker. At the same time, tariff exclusions expire, carriers raise rates, and China shuts down for New Year. This toolkit helps importers, forwarders and logistics coordinators get through all of it.</p>
-      <p class="by">Built by Sauod Almalki, Supply Chain Management, Arizona State University</p>
+      <p class="by">Built by Sauod Almalki, Supply Chain Management, Arizona State University · <a href="#contact" style="color:#ffb07a">Contact me</a></p>
     </div>
     <div>
       <div class="clock" id="clock"></div>
@@ -150,7 +159,7 @@ td.num{font-variant-numeric:tabular-nums}
   <div class="sim">
     <div class="card">
       <div class="sl"><label>Inbound containers per month <b id="vN"></b></label><input type="range" id="sN" min="50" max="5000" step="50" value="800"></div>
-      <div class="sl"><label>Share with a foreign importer of record <b id="vF"></b></label><input type="range" id="sF" min="1" max="40" step="0.5" value="5.4"></div>
+      <div class="sl"><label>Share with a foreign importer of record <b id="vF"></b></label><input type="range" id="sF" min="1" max="40" step="0.1" value="5.4"></div>
       <div class="sl"><label>Share of those already covered by a validated filer <b id="vC"></b></label><input type="range" id="sC" min="0" max="100" step="5" value="10"></div>
       <div class="sl"><label>Extra days at the terminal when an entry is rejected <b id="vD"></b></label><input type="range" id="sD" min="1" max="20" step="1" value="8"></div>
       <div class="sl"><label>Free days at the terminal <b id="vT"></b></label><input type="range" id="sT" min="0" max="10" step="1" value="4"></div>
@@ -224,7 +233,7 @@ td.num{font-variant-numeric:tabular-nums}
 <section class="band alt"><div class="wrap">
   <h2 style="margin-bottom:18px">The rule in three lines</h2>
   <div class="grid3">
-    <div class="card"><h3>Who counts as foreign</h3><p>A person counts as a U.S. importer only if a U.S. citizen or permanent resident. A company must be organized and located in the U.S. and be at least 51% owned by U.S. citizens or residents (or own significant U.S. real property). A U.S. address or incorporation alone is not enough.</p></div>
+    <div class="card"><h3>Who counts as foreign</h3><p>A person counts as a U.S. importer only if they are a U.S. citizen or permanent resident. A company must be organized and located in the U.S. and be at least 51% owned by U.S. citizens or residents (or own significant U.S. real property). A U.S. address or incorporation alone is not enough.</p></div>
     <div class="card"><h3>What they now need</h3><p>Their own CTPAT validation, or a licensed CTPAT-validated customs broker filing for them. A pending application does not count. Every entry, U.S. or foreign, also carries three new declaration fields.</p></div>
     <div class="card key"><h3>What happens if not</h3><p>CBP can reject the entry at filing. A wrong U.S.-importer declaration can mean duties paid before release and penalties. Meanwhile the box sits, demurrage builds, and after 15 days unentered cargo can go to general order.</p></div>
   </div>
@@ -251,7 +260,7 @@ td.num{font-variant-numeric:tabular-nums}
       <div class="card"><h3>Carriers and terminals</h3><p>Watch dwell time on affected boxes, warn consignees before free time runs out, and report causes weekly.</p></div>
     </div>
   </div>
-  <div class="contact">
+  <div class="contact" id="contact">
     <h2>Sauod Almalki</h2>
     <p>Supply chain graduate, Arizona State University (December 2026). Internships at ASYAD Group, Oman's national logistics company, and Petroleum Development Oman: tracked 100+ loads a week, kept customs documents for 200+ shipments at 99% accuracy, and built the weekly delay report the team adopted.</p>
     <p>Email: <a href="mailto:sauodalmalki661@gmail.com">sauodalmalki661@gmail.com</a><br>Phone: 480-665-1543<br>LinkedIn: <a href="https://www.linkedin.com/in/sauodalmalki">linkedin.com/in/sauodalmalki</a></p>
