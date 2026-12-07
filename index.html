@@ -313,7 +313,10 @@ const ports=['Los Angeles','Long Beach','Savannah','Charleston','Houston','Newar
 let sSeed=11;
 function sample(){let seed=sSeed;const r=()=>(seed=seed*16807%2147483647)/2147483647;
   const base=Date.parse('2027-01-12');let out=['container,port,importer,ctpat,broker,arrival'];
-  for(let i=0;i<30;i++){const f=r()<.45,ct=f&&r()<.12,br=f&&!ct&&r()<.4;
+  const ch=d=>new Date(base-d*864e5).toISOString().slice(0,10);
+  out.push(['SMPU'+(4100000+Math.floor(r()*899999)),'Charleston','Foreign','N','N',ch(13)].join(','));
+  out.push(['SMPU'+(4100000+Math.floor(r()*899999)),'Charleston','Foreign','N','N',ch(-4)].join(','));
+  for(let i=0;i<28;i++){const f=r()<.45,ct=f&&r()<.12,br=f&&!ct&&r()<.4;
     const d=new Date(base-Math.floor(r()*26-6)*864e5).toISOString().slice(0,10);
     out.push(['SMPU'+(4100000+Math.floor(r()*899999)),ports[Math.floor(r()*ports.length)],f?'Foreign':'US',ct?'Y':'N',br?'Y':'N',d].join(','));}
   return out.join('\n');}
